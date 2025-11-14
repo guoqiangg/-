@@ -1,0 +1,71 @@
+{
+	"pages": [
+		{
+			"path": "pages/index/index",
+			"style": {
+				"navigationBarTitleText": "首页",
+				"navigationStyle": "default"
+			}
+		},
+		{
+			"path": "pages/order/order",
+			"style": {
+				"navigationBarTitleText": "点单"
+			}
+		},
+		{
+			"path": "pages/scan/scan",
+			"style": {
+				"navigationBarTitleText": "扫码"
+			}
+		},
+		{
+			"path": "pages/orders/orders",
+			"style": {
+				"navigationBarTitleText": "订单"
+			}
+		},
+		{
+			"path": "pages/mine/mine",
+			"style": {
+				"navigationBarTitleText": "我的"
+			}
+		},
+	{
+		"path": "pages/product-detail/product-detail",
+		"style": {
+			"navigationBarTitleText": "商品详情"
+		}
+	},
+	{
+		"path": "pages/address/address",
+		"style": {
+			"navigationBarTitleText": "地址管理"
+		}
+	},
+	{
+		"path": "pages/recharge/recharge",
+		"style": {
+			"navigationBarTitleText": "充值中心"
+		}
+	},
+	{
+		"path": "pages/sign-in/sign-in",
+		"style": {
+			"navigationBarTitleText": "签到中心"
+		}
+	},
+	{
+		"path": "pages/vip/vip",
+		"style": {
+			"navigationBarTitleText": "会员中心"
+		}
+	}
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "商城小程序",
+		"navigationBarBackgroundColor": "#FFFFFF",
+		"backgroundColor": "#F5F5F5"
+	}
+}
