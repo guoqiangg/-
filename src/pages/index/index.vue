@@ -1,21 +1,7 @@
 <template>
   <view class="page">
-    <!-- 顶部轮播图 -->
-    <view class="banner-swiper">
-      <swiper 
-        class="swiper" 
-        :indicator-dots="true" 
-        :autoplay="true" 
-        :interval="3000" 
-        :duration="500"
-        indicator-color="rgba(255, 255, 255, 0.5)"
-        indicator-active-color="#FFFFFF"
-      >
-        <swiper-item v-for="(item, index) in bannerList" :key="index">
-          <image class="swiper-image" :src="item" mode="aspectFill" />
-        </swiper-item>
-      </swiper>
-    </view>
+    <!-- 顶部Banner占位 -->
+    <view class="banner-placeholder"></view>
 
     <!-- 主要功能区 - 白色圆角卡片 -->
     <view class="main-card">
@@ -23,14 +9,14 @@
       <view class="service-type">
         <view class="service-item" @tap="goService('to-go')">
           <view class="service-icon">
-            <image class="icon-img" src="/static/home/to-go.png" mode="aspectFit" />
+            <view class="icon-placeholder"></view>
           </view>
-          <text class="service-name">自提</text>
+          <text class="service-name">点餐</text>
           <text class="service-en">To Go</text>
         </view>
         <view class="service-item" @tap="goService('delivery')">
           <view class="service-icon">
-            <image class="icon-img" src="/static/home/delivery.png" mode="aspectFit" />
+            <view class="icon-placeholder"></view>
           </view>
           <text class="service-name">外卖</text>
           <text class="service-en">Delivery</text>
@@ -41,19 +27,19 @@
       <view class="mini-function">
         <view class="mini-item" @tap="goVip">
           <view class="mini-icon">
-            <image class="mini-img" src="/static/home/vip-icon.png" mode="aspectFit" />
+            <view class="mini-placeholder"></view>
           </view>
           <text class="mini-name">会员中心</text>
         </view>
         <view class="mini-item" @tap="goRecharge">
           <view class="mini-icon">
-            <image class="mini-img" src="/static/home/recharge.png" mode="aspectFit" />
+            <view class="mini-placeholder"></view>
           </view>
           <text class="mini-name">充值</text>
         </view>
         <view class="mini-item" @tap="goCoupon">
           <view class="mini-icon">
-            <image class="mini-img" src="/static/home/coupon-icon.png" mode="aspectFit" />
+            <view class="mini-placeholder"></view>
           </view>
           <text class="mini-name">优惠券</text>
         </view>
@@ -61,7 +47,7 @@
 
       <!-- 登录/注册区域 -->
       <view class="login-section" @tap="goLogin">
-        <image class="avatar" src="/static/home/avatar-default.png" mode="aspectFill" />
+        <view class="avatar"></view>
         <view class="login-info">
           <text class="login-title">登录/注册</text>
           <text class="login-desc">点击登录注册，成为vip会员</text>
@@ -92,11 +78,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import TabBar from '@/components/TabBar/TabBar.vue'
-
-// 轮播图数据
-const bannerList = ref([
-  '/static/home/banner1.png'
-])
 
 // 地图坐标
 const latitude = ref(31.2304)
@@ -145,21 +126,11 @@ const goLogin = () => {
   padding-bottom: 140rpx;
 }
 
-/* 轮播图 */
-.banner-swiper {
+/* Banner占位 */
+.banner-placeholder {
   width: 100%;
   height: 520rpx;
-  background: #000;
-}
-
-.swiper {
-  width: 100%;
-  height: 100%;
-}
-
-.swiper-image {
-  width: 100%;
-  height: 100%;
+  background: #E5E5E5;
 }
 
 /* 主卡片 */
@@ -194,9 +165,11 @@ const goLogin = () => {
   margin-bottom: 10rpx;
 }
 
-.icon-img {
+.icon-placeholder {
   width: 120rpx;
   height: 120rpx;
+  background: #E5E5E5;
+  border-radius: 50%;
 }
 
 .service-name {
@@ -232,9 +205,11 @@ const goLogin = () => {
   margin-bottom: 10rpx;
 }
 
-.mini-img {
+.mini-placeholder {
   width: 100rpx;
   height: 100rpx;
+  background: #E5E5E5;
+  border-radius: 50%;
 }
 
 .mini-name {
@@ -253,7 +228,7 @@ const goLogin = () => {
   width: 100rpx;
   height: 100rpx;
   border-radius: 50%;
-  background: #F0F0F0;
+  background: #E5E5E5;
   margin-right: 20rpx;
 }
 

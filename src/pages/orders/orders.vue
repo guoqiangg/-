@@ -43,7 +43,7 @@
             :key="pIndex"
             class="product-item"
           >
-            <image class="product-img" :src="product.image" mode="aspectFill" />
+            <view class="product-img-placeholder"></view>
             <view class="product-info">
               <text class="product-name">{{ product.name }}</text>
               <text class="product-spec">{{ product.spec }}</text>
@@ -76,29 +76,6 @@
           </view>
         </view>
 
-        <!-- 自取信息（仅自取订单显示） -->
-        <view v-if="order.type === 'pickup' && order.status !== 'pending' && order.status !== 'cancelled'" class="pickup-info">
-          <view class="pickup-item">
-            <text class="pickup-label">门店位置</text>
-            <view class="pickup-value-wrapper">
-              <text class="pickup-value">{{ order.storeAddress || '武汉市江汉区中山大道688号' }}</text>
-              <view class="nav-btn" @tap.stop="navigateToStore">
-                <text class="nav-text">导航</text>
-              </view>
-            </view>
-          </view>
-          <view class="pickup-item">
-            <text class="pickup-label">临时门禁密码</text>
-            <view class="pickup-value-wrapper">
-              <text class="pickup-value password">{{ order.doorPassword || '123456' }}</text>
-              <text class="password-tip">取货后密码失效</text>
-            </view>
-          </view>
-          <view class="pickup-item">
-            <text class="pickup-label">货品位置</text>
-            <text class="pickup-value location">{{ order.shelfLocation || 'A3货架-2行-3列-5格' }}</text>
-          </view>
-        </view>
 
         <!-- 订单底部 -->
         <view class="order-footer">
@@ -196,15 +173,15 @@ const orders = ref([
     status: 'pending',
     products: [
       {
-        name: '【奶油小香】6片黑灰色美瞳[欧巴兰]彩色隐形眼镜',
-        spec: '规格:100',
-        price: 36,
+        name: '【招牌推荐】番茄鸡蛋汤',
+        spec: '规格:中份',
+        price: 17.8,
         count: 2,
-        image: '/static/yuepao/高光巧.jpg'
+        image: ''
       }
     ],
     totalCount: 2,
-    totalPrice: 72
+    totalPrice: 35.6
   },
   {
     id: 2,
@@ -212,27 +189,24 @@ const orders = ref([
     createTime: '2025-01-10 13:15',
     type: 'pickup',
     status: 'preparing',
-    storeAddress: '武汉市江汉区中山大道688号爱妃美瞳隐形眼镜护理液(江汉店)',
-    doorPassword: '123456',
-    shelfLocation: 'A3货架-2行-3列-5格',
     products: [
       {
-        name: '【星语绮梦】6片美瞳彩色隐形眼镜',
-        spec: '规格:150',
-        price: 36,
+        name: '【经典美味】宫保鸡丁盖饭',
+        spec: '规格:大份',
+        price: 27.6,
         count: 1,
-        image: '/static/yuepao/高光巧.jpg'
+        image: ''
       },
       {
-        name: '【巴黎小镇】6片美瞳彩色隐形眼镜',
-        spec: '规格:200',
-        price: 36,
+        name: '【人气爆款】红烧肉套餐',
+        spec: '规格:标准',
+        price: 35,
         count: 1,
-        image: '/static/yuepao/高光巧.jpg'
+        image: ''
       }
     ],
     totalCount: 2,
-    totalPrice: 72
+    totalPrice: 62.6
   },
   {
     id: 7,
@@ -242,11 +216,11 @@ const orders = ref([
     status: 'delivering',
     products: [
       {
-        name: '【玛瑙黑金】6片美瞳彩色隐形眼镜',
-        spec: '规格:225',
+        name: '【招牌主食】鱼香肉丝盖饭',
+        spec: '规格:大份',
         price: 36,
         count: 2,
-        image: '/static/yuepao/高光巧.jpg'
+        image: ''
       }
     ],
     totalCount: 2,
@@ -258,16 +232,13 @@ const orders = ref([
     createTime: '2025-01-09 18:20',
     type: 'pickup',
     status: 'completed',
-    storeAddress: '武汉市江汉区中山大道688号爱妃美瞳隐形眼镜护理液(江汉店)',
-    doorPassword: '654321',
-    shelfLocation: 'B5货架-1行-2列-3格',
     products: [
       {
-        name: '【春日薄】6片美瞳彩色隐形眼镜',
-        spec: '规格:125',
+        name: '【经典小食】香酥鸡排',
+        spec: '规格:标准',
         price: 36,
         count: 3,
-        image: '/static/yuepao/高光巧.jpg'
+        image: ''
       }
     ],
     totalCount: 3,
@@ -281,11 +252,11 @@ const orders = ref([
     status: 'completed',
     products: [
       {
-        name: '【怪可爱】6片美瞳彩色隐形眼镜',
-        spec: '规格:175',
+        name: '【热销主食】麻婆豆腐盖饭',
+        spec: '规格:中份',
         price: 36,
         count: 1,
-        image: '/static/yuepao/高光巧.jpg'
+        image: ''
       }
     ],
     totalCount: 1,
@@ -299,11 +270,11 @@ const orders = ref([
     status: 'cancelled',
     products: [
       {
-        name: '【元气奶泡】6片美瞳彩色隐形眼镜',
-        spec: '规格:250',
+        name: '【人气小食】黄金鸡翅（6只）',
+        spec: '规格:标准',
         price: 36,
         count: 2,
-        image: '/static/yuepao/高光巧.jpg'
+        image: ''
       }
     ],
     totalCount: 2,
@@ -317,15 +288,15 @@ const orders = ref([
     status: 'completed',
     products: [
       {
-        name: '【宝石香吻】6片美瞳彩色隐形眼镜',
-        spec: '规格:0',
-        price: 36,
+        name: '【超值套餐】双人经典套餐',
+        spec: '规格:标准',
+        price: 63,
         count: 4,
-        image: '/static/yuepao/高光巧.jpg'
+        image: ''
       }
     ],
     totalCount: 4,
-    totalPrice: 144
+    totalPrice: 252
   }
 ])
 
@@ -470,17 +441,6 @@ const reorder = (orderId: number) => {
   uni.showToast({
     title: '再来一单',
     icon: 'none'
-  })
-}
-
-// 导航到门店
-const navigateToStore = () => {
-  uni.openLocation({
-    latitude: 30.5951,
-    longitude: 114.3055,
-    name: '爱妃美瞳隐形眼镜护理液(江汉店)',
-    address: '武汉市江汉区中山大道688号',
-    scale: 18
   })
 }
 
@@ -677,7 +637,7 @@ const goToOrder = () => {
   margin-bottom: 0;
 }
 
-.product-img {
+.product-img-placeholder {
   width: 140rpx;
   height: 140rpx;
   border-radius: 12rpx;
@@ -819,78 +779,6 @@ const goToOrder = () => {
   line-height: 1.5;
   margin-top: 4rpx;
   display: block;
-}
-
-/* 自取信息 */
-.pickup-info {
-  padding: 24rpx;
-  border-top: 2rpx solid #F5F5F5;
-  background: #FAFAFA;
-}
-
-.pickup-item {
-  display: flex;
-  align-items: flex-start;
-  margin-bottom: 20rpx;
-  line-height: 1.6;
-}
-
-.pickup-item:last-child {
-  margin-bottom: 0;
-}
-
-.pickup-label {
-  font-size: 26rpx;
-  color: #666666;
-  width: 160rpx;
-  flex-shrink: 0;
-}
-
-.pickup-value {
-  font-size: 26rpx;
-  color: #333333;
-  flex: 1;
-  word-break: break-all;
-}
-
-.pickup-value-wrapper {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.pickup-value.password {
-  font-weight: 600;
-  color: #FF4D4F;
-  letter-spacing: 4rpx;
-  font-size: 32rpx;
-  margin-right: 12rpx;
-}
-
-.password-tip {
-  font-size: 20rpx;
-  color: #999999;
-  line-height: 1;
-}
-
-.pickup-value.location {
-  font-weight: 600;
-  color: #FF4D4F;
-}
-
-.nav-btn {
-  margin-left: 12rpx;
-  padding: 8rpx 20rpx;
-  background: #FF4D4F;
-  border-radius: 20rpx;
-  flex-shrink: 0;
-}
-
-.nav-text {
-  font-size: 24rpx;
-  color: #FFFFFF;
-  line-height: 1;
 }
 
 /* 订单底部 */
